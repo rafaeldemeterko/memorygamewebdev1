@@ -30,10 +30,14 @@ function flipCard() {
 
 function checkForMatch() {
   // Incrementa o contador de tentativas
+  attempts++;
+  attemptsSpan.textContent = attempts;
 
-  // Verifica se as  duas cartas são iguais
+  // Verifica se os data-attributes das duas cartas são iguais
+  let isMatch = firstCard.dataset.cardValue === secondCard.dataset.cardValue;
 
   // Se for um par, desabilita as cartas. Se não, vira-as de volta.
+  isMatch ? disableCards() : unflipCards();
 }
 
 function disableCards() {
