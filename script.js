@@ -1,6 +1,41 @@
-// Seleciona todos os elementos com a classe .memory-card
-const cards = document.querySelectorAll('.memory-card');
+const nCards = 3;
+let cards = [];
 const attemptsSpan = document.getElementById('attempts');
+const board = document.getElementById("board")
+
+function createCard(value) {
+  const memoryCard = document.createElement("div");
+  memoryCard.classList.add("memory-card");
+  memoryCard.dataset.cardValue = value;
+
+  const frontFace = document.createElement("div")
+  frontFace.classList.add("front-face");
+  const backFace = document.createElement("div")
+  backFace.classList.add("back-face");
+
+  const frontParagraph = document.createElement("p");
+  const backParagraph = document.createElement("p");
+
+  frontParagraph.textContent = value;
+  backParagraph.textContent = "?";
+
+  frontFace.appendChild(frontParagraph);
+  backFace.appendChild(backParagraph);
+  memoryCard.appendChild(frontFace);
+  memoryCard.appendChild(backFace);
+
+  return (memoryCard);
+}
+
+for (let i = 0; i < nCards; i++) {
+  const newCard1 = createCard(i);
+  const newCard2 = createCard(i);
+  board.appendChild(newCard1);
+  board.appendChild(newCard2);
+  cards.push(newCard1);
+  cards.push(newCard2);
+}
+
 
 let hasFlippedCard = false;
 let lockBoard = false; // Bloqueia o tabuleiro para evitar cliques rápidos
