@@ -127,21 +127,21 @@ cards.forEach(card => card.addEventListener('click', flipCard));
 // ===================================================================
 
 function endGame() {
-  // Desabilita o tabuleiro para evitar mais cliques
+  // Desabilita o tabuleiro
   lockBoard = true;
 
-  // MODIFICADO: Pergunta o nome do jogador via prompt
   const playerName = prompt(`Parabéns! Você completou o jogo em ${attempts} tentativas.\n\nDigite seu nome para salvar:`);
 
-  // Verifica se o usuário inseriu um nome e não clicou em "Cancelar"
   if (playerName && playerName.trim() !== "") {
-    // Chama a função de salvamento, passando o nome e as tentativas.
-    // Mude para 'saveScoreByForm(playerName)' para testar o outro método.
+    // Chama o método de salvamento
     saveScoreByAjax(playerName);
+    // Para testar o método 2 (formulário), descomente a linha abaixo:
+    // saveScoreByForm(playerName);
   } else {
-    // Se o usuário cancelar ou não digitar nada, apenas recarrega o jogo
+    // Se o usuário cancelar
     alert("Pontuação não salva. Reiniciando o jogo.");
-    window.location.href = 'index.php';
+    // MODIFICADO: Redireciona para a página de jogar
+    window.location.href = 'index.php?page=jogar';
   }
 }
 
@@ -149,64 +149,55 @@ function endGame() {
  * MÉTODO 1: Salvar pontuação usando AJAX (Fetch API)
  */
 function saveScoreByAjax(playerName) {
-  // O número de tentativas é pego da variável global 'attempts'
-
-  // Cria um objeto FormData para enviar os dados
   const formData = new FormData();
   formData.append('nome', playerName);
   formData.append('tentativas', attempts);
 
   console.log("Enviando (AJAX):", playerName, attempts);
 
-  // Usa a API Fetch para enviar os dados para o script PHP
   fetch('salvar_pontuacao.php', {
     method: 'POST',
     body: formData,
     headers: {
-      // Adiciona um header para o PHP identificar que é um AJAX
       'X-Requested-With': 'XMLHttpRequest'
     }
   })
     .then(response => {
-      // Verifica se a resposta do servidor foi OK (status 200-299)
       if (!response.ok) {
-        // Se der erro, joga um erro para o .catch()
         throw new Error(`Erro do servidor: ${response.status}`);
       }
-      // Converte a resposta em JSON
       return response.json();
     })
     .then(data => {
-      // 'data' é o JSON retornado pelo PHP (ex: {status: 'success', ...})
       console.log('Resposta do servidor (AJAX):', data.message);
 
-      // Redireciona para a página inicial após o sucesso
-      alert("Pontuação salva! O jogo será reiniciado.");
-      window.location.href = 'index.php';
+      // MODIFICADO: Redireciona para a página de placar após salvar
+      alert("Pontuação salva! Redirecionando para o placar.");
+      window.location.href = 'index.php?page=placar';
     })
     .catch(error => {
       console.error('Falha ao salvar pontuação via AJAX:', error);
       alert('Houve um erro ao salvar sua pontuação. Verifique o console.');
-      // Mesmo se falhar, redireciona
-      window.location.href = 'index.php';
+      // MODIFICADO: Redireciona de volta para o jogo em caso de erro
+      window.location.href = 'index.php?page=jogar';
     });
 }
 
 
 /**
- * MÉTODO 2: Salvar pontuação usando envio de Formulário Oculto
+ * MÉTODO 2: Salvar pontuação usando envio de Formulário Oculto (Comentado)
  */
 /*
 function saveScoreByForm(playerName) {
   console.log("Enviando (Formulário Oculto):", playerName, attempts);
 
-  // Preenche os campos ocultos com o nome e as tentativas
+  // Preenche os campos ocultos
   document.getElementById('hiddenName').value = playerName;
   document.getElementById('hiddenAttempts').value = attempts;
   
-  // Submete o formulário
-  // Isso causará um recarregamento da página, enviando os dados 
-  // para 'salvar_pontuacao.php' via POST.
+  // Submete o formulário.
+  // O 'salvar_pontuacao.php' foi atualizado para redirecionar
+  // para 'index.php?page=placar' após a submissão.
   document.getElementById('scoreForm').submit();
 }
 */
