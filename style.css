@@ -1,76 +1,67 @@
 * {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f2f5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
 }
 
 header {
-  margin: 20px 0;
-  text-align: center;
-  color: #333;
+    margin: 20px 0;
+    text-align: center;
+    color: #333;
 }
 
 .score {
-  font-size: 1.2rem;
-  color: #555;
+    font-size: 1.2rem;
+    color: #555;
 }
 
 .memory-game {
-  margin: 50px;
-  display: flex;
-  flex-wrap: wrap;
-  perspective: 1000px;
-  /* Importante para o efeito 3D */
+    margin: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    perspective: 1000px; /* Importante para o efeito 3D */
 }
 
 .memory-card {
-  width: 150px;
-  height: 200px;
-  margin: 5px;
-  position: relative;
-  cursor: pointer;
-}
-
-.card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.5s;
-  transform-style: preserve-3d;
-  box-shadow: 1px 1px 1px rgba(0, 0, 0, .3);
+    width: 150px;
+    height: 200px;
+    margin: 5px;
+    position: relative;
+    box-shadow: 1px 1px 1px rgba(0,0,0,.3);
+    cursor: pointer;
+    transform-style: preserve-3d; /* Mantém o efeito 3D durante a transformação */
+    transition: transform 0.5s;
 }
 
 .memory-card:active {
-  transform: scale(0.97);
-  transition: transform 0.2s;
+    transform: scale(0.97);
+    transition: transform 0.2s;
 }
 
-.memory-card.flip .card-inner {
-  transform: rotateY(180deg);
+.memory-card.flip {
+    transform: rotateY(180deg);
 }
 
-.front-face {
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  position: absolute;
-  border-radius: 5px;
-  background: #fff;
-  backface-visibility: hidden;
-  /* Esconde o lado de trás do elemento */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: rotateY(180deg);
+.front-face{
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    position: absolute;
+    border-radius: 5px;
+    background: #fff;
+    backface-visibility: hidden; /* Esconde o lado de trás do elemento */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .front-face p {
@@ -82,17 +73,16 @@ header {
 }
 
 .back-face {
-  width: 100%;
-  height: 100%;
-  padding: 20px;
-  position: absolute;
-  border-radius: 5px;
-  background: #fff;
-  backface-visibility: hidden;
-  /* Esconde o lado de trás do elemento */
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    position: absolute;
+    border-radius: 5px;
+    background: #fff;
+    backface-visibility: hidden; /* Esconde o lado de trás do elemento */
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .back-face p {
@@ -103,11 +93,16 @@ header {
   border: #ccc solid 1px;
 }
 
+
+.front-face {
+    transform: rotateY(180deg); /* Começa virada para "dentro" */
+}
+
 /* --- Correção Específica para o Firefox --- */
 @-moz-document url-prefix() {
 
   /* 1. Remove a animação de rotação do container da carta */
-  .memory-card.flip .card-inner {
+  .memory-card.flip  {
     transform: none;
   }
 
@@ -120,4 +115,23 @@ header {
   .memory-card.flip .front-face {
     transform: rotateY(0);
   }
+}
+
+footer {
+  margin-top: auto; /* Empurra o rodapé para baixo */
+  padding: 20px;
+  width: 100%;
+  text-align: center;
+  background-color: #ddd;
+  color: #555;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center; /* Centraliza as tentativas */
+    width: 100%;
+    max-width: 600px; /* Tenta alinhar com o tabuleiro */
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: -30px; /* Compensa a margem do tabuleiro */
 }
