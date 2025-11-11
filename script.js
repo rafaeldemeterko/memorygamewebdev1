@@ -1,4 +1,4 @@
-const nCards = 3;
+const nCards = 8;
 let cards = [];
 const attemptsSpan = document.getElementById('attempts');
 const board = document.getElementById("board")
