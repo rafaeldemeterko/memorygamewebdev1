@@ -42,10 +42,10 @@ Um membro da dupla deve entregar, através da atividade na UFPR Virtual, um docu
 2. Link do repositório do GitLab com o código-fonte do projeto contendo a funcionalidade de persistência implementada.
 3. Chat com a IA utilizado durante o desenvolvimento. As ferramentas de IA costumam fornecer maneiras fáceis de se exportar um chat.
 4. Justificativas, respondendo brevemente as seguintes questões:
-  1. Quais dados vocês acharam relevante armazenar de uma partida em andamento?
-  2. Quais opções vocês encontraram para implementar a persistência? Qual opção vocês escolheram desenvolver e por qual motivo?
-  3. Ao longo do desenvolvimento, mais alguma decisão técnica precisou ser tomada? Se sim, qual?
-  4. (Se aplicável) de que maneira poderia ser implementado o modo multiplayer no seu projeto? Explique tecnicamente.
+    1. Quais dados vocês acharam relevante armazenar de uma partida em andamento?
+    2. Quais opções vocês encontraram para implementar a persistência? Qual opção vocês escolheram desenvolver e por qual motivo?
+    3. Ao longo do desenvolvimento, mais alguma decisão técnica precisou ser tomada? Se sim, qual?
+    4. (Se aplicável) de que maneira poderia ser implementado o modo multiplayer no seu projeto? Explique tecnicamente.
 
 Por fim, cada aluno deve responder individualmente o questionário de Feedback da atividade (link abaixo):
 
