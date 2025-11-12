@@ -16,7 +16,7 @@ A presente atividade envolve a solução de um problema de desenvolvimento web c
 
 ## O que deve ser feito
 
-Em dupla, desenvolvam a funcionalidade de persistência de partidas de modo que o usuário possa continuar o jogo depois de fechar o navegador.
+Desenvolvam a funcionalidade de persistência de partidas de modo que o usuário possa continuar o jogo depois de fechar o navegador.
 
 Utilize uma ferramenta de IA generativa (o Gemini é recomendado, mas pode escolher qualquer ferramenta) como apoio para:
 
@@ -36,9 +36,10 @@ Registre as decisões técnicas e de negócio tomadas (por exemplo, escolha do m
 ---
 
 ## O que deve ser entregue
-Um membro da dupla deve entregar, através da atividade na UFPR Virtual, um documento de texto em formato PDF contendo os itens abaixo.
 
-1. Nome dos integrantes;
+Entregar, através da atividade na UFPR Virtual, um documento de texto em formato PDF contendo os itens abaixo.
+
+1. Nome;
 2. Link do repositório do GitLab com o código-fonte do projeto contendo a funcionalidade de persistência implementada.
 3. Chat com a IA utilizado durante o desenvolvimento. As ferramentas de IA costumam fornecer maneiras fáceis de se exportar um chat.
 4. Justificativas, respondendo brevemente as seguintes questões:
@@ -47,6 +48,6 @@ Um membro da dupla deve entregar, através da atividade na UFPR Virtual, um docu
     3. Ao longo do desenvolvimento, mais alguma decisão técnica precisou ser tomada? Se sim, qual?
     4. (Se aplicável) de que maneira poderia ser implementado o modo multiplayer no seu projeto? Explique tecnicamente.
 
-Por fim, cada aluno deve responder individualmente o questionário de Feedback da atividade (link abaixo):
+Por fim, cada aluno deve responder o questionário de Feedback da atividade (link abaixo):
 
 https://docs.google.com/forms/d/e/1FAIpQLSemek3cmem3AUF_-0ok1fChF37I0D02HS79ggTCd5WXN4l4rg/viewform?usp=dialog
